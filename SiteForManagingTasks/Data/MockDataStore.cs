@@ -215,33 +215,34 @@ public class MockDataStore
         },
     ]);
     }
-
-    public bool AssignedUserToTask(int userId,int taskId)
+    
+    //Wyłaczyłem walidacje tutaj, bo waliduje w serwisach, nie jest chyba potrzebna podwójna walidacja
+    public void AssignedUserToTask(int userId,int taskId)
     {
         var user = _users.FirstOrDefault(u => u.Id == userId);
         var task = _tasks.FirstOrDefault(t => t.Id == taskId);
         
-        if (task is null || user is null || task.IsAssigned)
-            return false;
+        /*if (task is null || user is null || task.IsAssigned)
+            return false;*/
 
         task.IsAssigned = true;
         task.AssignedUserId = userId;
         user.AssignedTaskIds.Add(taskId);
-        return true;
+        //return true;
     }
     
-    public bool UnsignedUserToTask(int userId,int taskId)
+    public void UnsignedUserToTask(int userId,int taskId)
     {
         var user = _users.FirstOrDefault(u => u.Id == userId);
         var task = _tasks.FirstOrDefault(t => t.Id == taskId);
         
-        if (task is null || user is null || task.IsAssigned)
-            return false;
+        /*if (task is null || user is null || task.IsAssigned)
+            return false;*/
         
         task.IsAssigned = false;
         task.AssignedUserId = null;
         user.AssignedTaskIds.Remove(taskId);
-        return true;
+        //return true;
     }
     
 }

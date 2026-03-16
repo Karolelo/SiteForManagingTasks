@@ -1,8 +1,9 @@
-﻿using SiteForManagingTasks.Models.Users;
+﻿using SiteForManagingTasks.DTOs.Users;
+using SiteForManagingTasks.Models.Users;
 
 namespace SiteForManagingTasks.Services.Interfaces;
 
 public interface IUserService
 {
-    List<AppUser> GetAllUsers();
+    List<UserDto> GetAllUsers();
 }

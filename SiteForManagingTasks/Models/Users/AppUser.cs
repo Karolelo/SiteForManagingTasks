@@ -11,7 +11,7 @@ public class AppUser
     public int Id { get; set; }
     
     [Required]
-    [Range(4,30)]
+    [StringLength(30, MinimumLength = 4)]
     public string Name { get; set; }
     
     [Required]

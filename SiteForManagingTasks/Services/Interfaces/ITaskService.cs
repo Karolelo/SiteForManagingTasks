@@ -6,7 +6,7 @@ namespace SiteForManagingTasks.Services.Interfaces;
 
 public interface ITaskService
 {
-    IEnumerable<TaskDto> GetUserTasks(int userId, int page);
-    IEnumerable<TaskDto> GetAvailableTasksForUser(int userId, int page);
+    PagedResult<TaskDto> GetUserTasks(int userId, int page);
+    PagedResult<TaskDto> GetAvailableTasksForUser(int userId, int page);
     AssignTasksResult AssignTasks(int userId, List<int> taskIds);
 }

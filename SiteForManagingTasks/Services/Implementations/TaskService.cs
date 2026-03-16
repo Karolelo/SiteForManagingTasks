@@ -4,37 +4,80 @@ using SiteForManagingTasks.DTOs.Tasks;
 using SiteForManagingTasks.Models.Enums;
 using SiteForManagingTasks.Models.Tasks;
 using SiteForManagingTasks.Services.Interfaces;
+using SiteForManagingTasks.Validator;
 
 namespace SiteForManagingTasks.Services.Implementations;
 
-public class TaskService(MockDataStore dataStore) : ITaskService
+public class TaskService(MockDataStore dataStore,IAssignmentValidator validator) : ITaskService
 {
     private const int PageSize = 10;
     
-    public IEnumerable<TaskDto> GetUserTasks(int userId, int page)
+    public PagedResult<TaskDto> GetUserTasks(int userId, int page)
     {
-        var taskList = dataStore.Tasks.ToList();
+        if (!IsUserExists(userId))
+            throw new ArgumentException($"User with Id: {userId} not exist");
+
+        var taskList = dataStore.Tasks
+            .Where(t => t.AssignedUserId == userId)
+            .OrderByDescending(t => t.Difficulty)
+            .Select(MapAppTaskToDto);
         
-        return taskList.Skip(page * PageSize).Take(PageSize).Select()
+        return PagedResult<TaskDto>.Create(taskList,page,PageSize);
     }
 
-    public IEnumerable<TaskDto> GetAvailableTasksForUser(int userId, int page)
+    public PagedResult<TaskDto> GetAvailableTasksForUser(int userId, int page)
     {
-        throw new NotImplementedException();
+        var user = dataStore.Users.FirstOrDefault(u => u.Id == userId);
+        if (user is null)
+            throw new ArgumentException($"User with Id: {userId} not exist");
+        
+        var taskList = dataStore.Tasks
+            .Where(t => !t.IsAssigned && IsTaskAllowedForUser(t, user.Type))
+            .OrderByDescending(t => t.Difficulty)   
+            .Select(MapAppTaskToDto);
+        
+        return PagedResult<TaskDto>.Create(taskList,page,PageSize);
     }
-
-    public AssignTasksResult AssignTasks(int userId, List<int> taskIds)
+    
+    public AssignTasksResult AssignTasks(int userId, List<int> tasksIds)
     {
-        throw new NotImplementedException();
-    }
+        var user = dataStore.Users.FirstOrDefault(u => u.Id == userId);
+        if (user is null)
+            return AssignTasksResult.Fail($"User with Id: {userId} not exist");
 
-    private bool ValidateIfPageIsCorrect(List<AppTask> tasks, int page)
+        var tasksToAssign = MapIdsToTasks(tasksIds);
+        
+        var currentTasks = dataStore.Tasks
+            .Where(t => t.AssignedUserId == userId)
+            .ToList();
+        
+        var result = validator.Validate(user, currentTasks, tasksToAssign);
+        if (!result.Success)
+            return result;
+
+        foreach (var taskId in tasksIds)
+            dataStore.AssignedUserToTask(userId, taskId);
+
+        return AssignTasksResult.Ok();
+    }
+    
+    //Nie jestem pewien co do tej metody
+    //Ale ostatecznie i tak musze to gdzies zwalidoać 
+    private List<AppTask> MapIdsToTasks(List<int> tasksIds)
     {
-        int pageCount = page * 10;
+        var tasksList = dataStore.Tasks
+            .Where(t => tasksIds.Contains(t.Id))
+            .ToList();
 
-        return (tasks.Count - pageCount) > -10;
+        if (tasksList.Count != tasksIds.Count)
+        {
+            var foundIds = tasksList.Select(t => t.Id).ToHashSet();
+            var missingIds = tasksIds.Where(id => !foundIds.Contains(id)).ToList();
+            throw new ArgumentException($"Some ids not found: {string.Join(", ", missingIds)}");
+        }
+
+        return tasksList;
     }
-
     private TaskDto MapAppTaskToDto(AppTask task)
     {
         return task.Type switch
@@ -89,4 +132,15 @@ public class TaskService(MockDataStore dataStore) : ITaskService
             Status     = task.Status
         };
     }
+    
+    private bool IsTaskAllowedForUser(AppTask task, UserType userType) =>
+        userType switch
+        {
+            UserType.Developer => task.Type == TaskType.Implementation,
+            UserType.DevOps    => true,
+            _                  => false
+        };
+
+    private bool IsUserExists(int userId) =>
+        dataStore.Users.Any(u => u.Id == userId);
 }
