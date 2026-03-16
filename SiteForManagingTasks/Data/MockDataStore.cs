@@ -12,7 +12,9 @@ public class MockDataStore
 
     public IReadOnlyList<AppUser> Users => _users.AsReadOnly();
     public IReadOnlyList<AppTask> Tasks => _tasks.AsReadOnly();
-
+    
+    
+    //Myslałem o zrobieniu ISeedable albo database seeder ale no chyba nie najlepiej by mi to wyszło
     public MockDataStore()
     {
         SeedUsers();
@@ -213,4 +215,33 @@ public class MockDataStore
         },
     ]);
     }
+
+    public bool AssignedUserToTask(int userId,int taskId)
+    {
+        var user = _users.FirstOrDefault(u => u.Id == userId);
+        var task = _tasks.FirstOrDefault(t => t.Id == taskId);
+        
+        if (task is null || user is null || task.IsAssigned)
+            return false;
+
+        task.IsAssigned = true;
+        task.AssignedUserId = userId;
+        user.AssignedTaskIds.Add(taskId);
+        return true;
+    }
+    
+    public bool UnsignedUserToTask(int userId,int taskId)
+    {
+        var user = _users.FirstOrDefault(u => u.Id == userId);
+        var task = _tasks.FirstOrDefault(t => t.Id == taskId);
+        
+        if (task is null || user is null || task.IsAssigned)
+            return false;
+        
+        task.IsAssigned = false;
+        task.AssignedUserId = null;
+        user.AssignedTaskIds.Remove(taskId);
+        return true;
+    }
+    
 }

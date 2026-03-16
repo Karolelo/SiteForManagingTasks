@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using TaskStatus = SiteForManagingTasks.Models.Enums;
+using TaskStatus = SiteForManagingTasks.Models.Enums.TaskStatus;
 
 namespace SiteForManagingTasks.Models.Tasks;
 
@@ -17,5 +17,5 @@ public class MaintenanceTask : AppTask
     public string Servers { get; set; }
     
     [Required]
-    public TaskStatus.TaskStatus Status { get; set; }
+    public TaskStatus Status { get; set; }
 }

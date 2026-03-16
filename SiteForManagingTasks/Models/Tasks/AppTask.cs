@@ -22,4 +22,9 @@ public class AppTask
     
     [Required]
     public TaskType Type { get; set; }
+    
+    [Required]
+    public bool IsAssigned { get; set; } = false;
+    
+    public int? AssignedUserId { get; set; }
 }

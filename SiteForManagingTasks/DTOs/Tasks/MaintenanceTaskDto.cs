@@ -1,5 +1,5 @@
 ﻿namespace SiteForManagingTasks.DTOs.Tasks;
-
+using TaskStatus = Models.Enums.TaskStatus;
 public class MaintenanceTaskDto : TaskDto
 {
     public DateOnly Deadline { get; set; }
