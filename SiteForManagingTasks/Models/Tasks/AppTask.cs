@@ -14,7 +14,7 @@ public class AppTask
     
     [Required]
     [MaxLength(120)]
-    public string Content { get; set; }
+    public string ShortDescription { get; set; }
     
     [Required]
     [Range(1,5)]

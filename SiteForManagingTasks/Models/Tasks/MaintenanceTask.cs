@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using TaskStatus = SiteForManagingTasks.Models.Enums;
 
 namespace SiteForManagingTasks.Models.Tasks;
 
-public class MaintenanceTask
+public class MaintenanceTask : AppTask
 {
     [Required]
     public DateTime Deadline { get; set; }
@@ -16,5 +17,5 @@ public class MaintenanceTask
     public string Servers { get; set; }
     
     [Required]
-    public TaskStatus Status { get; set; }
+    public TaskStatus.TaskStatus Status { get; set; }
 }

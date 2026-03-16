@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using SiteForManagingTasks.Models.Enums;
-using TaskStatus = System.Threading.Tasks.TaskStatus;
+using TaskStatus = SiteForManagingTasks.Models.Enums;
 
 namespace SiteForManagingTasks.Models.Tasks;
 
@@ -14,5 +13,5 @@ public class DeploymentTask : AppTask
     public string Scope { get; set; }
     
     [Required]
-    public TaskStatus Status { get; set; }
+    public TaskStatus.TaskStatus Status { get; set; }
 }
