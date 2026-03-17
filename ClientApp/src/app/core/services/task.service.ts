@@ -1,8 +1,78 @@
-import { Injectable } from '@angular/core';
+import {inject, Injectable, signal} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {BehaviorSubject, Observable} from 'rxjs';
+import {PagedResultModel} from '../models/paged-result.model';
+import {AppTask} from '../models/task.model';
+import {rxResource} from '@angular/core/rxjs-interop';
+import {environment} from '../../../environment/environmnet';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TaskService {
-  
+  private http = inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/task`;
+
+  private myTaskPage = signal(0);
+  private availableTaskPage = signal(0);
+  readonly userId = signal<number | null>(null);
+
+  readonly userTaskResource = rxResource<PagedResultModel<AppTask>, { page: number; userId: number | null }>({
+    params: () => ({ page: this.myTaskPage(), userId: this.userId() }),
+    stream: ({ params }) => {
+      if (params.userId === null) return new Observable();
+      return this.http.get<PagedResultModel<AppTask>>(
+        `${this.apiUrl}/users/${params.userId}`,
+        { params: { page: params.page } }
+      );
+    }
+  });
+
+  readonly userAvailableTaskResource = rxResource<PagedResultModel<AppTask>, { page: number; userId: number | null }>({
+    params: () => ({ page: this.availableTaskPage(), userId: this.userId() }),
+    stream: ({ params }) => {
+      if (params.userId === null) return new Observable();
+      return this.http.get<PagedResultModel<AppTask>>(
+        `${this.apiUrl}/users/${params.userId}/available`,
+        { params: { page: params.page } }
+      );
+    }
+  });
+
+  nextUserTaskPage(): void {
+    if (this.userTaskResource.value()?.hasNextPage) {
+      this.myTaskPage.update(v => v + 1);
+    }
+  }
+
+  previousUserTaskPage(): void {
+    if (this.userTaskResource.value()?.hasPreviousPage) {
+      this.myTaskPage.update(v => v - 1);
+    }
+  }
+
+  nextAvailableTaskPage(): void {
+    if (this.userAvailableTaskResource.value()?.hasNextPage) {
+      this.availableTaskPage.update(v => v + 1);
+    }
+  }
+
+  previousAvailableTaskPage(): void {
+    if (this.userAvailableTaskResource.value()?.hasPreviousPage) {
+      this.availableTaskPage.update(v => v - 1);
+    }
+  }
+
+  assignTasksToUser(userId: number, taskIds: number[]): Observable<AssignTasksResult> {
+    return this.http.post<AssignTasksResult>(
+      `${this.apiUrl}/users/${userId}/assign`,
+      taskIds
+    );
+  }
+
+  setUser(id: number): void {
+    this.myTaskPage.set(0);
+    this.availableTaskPage.set(0);
+    this.userId.set(id);
+  }
 }

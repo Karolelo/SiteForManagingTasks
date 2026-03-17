@@ -1,9 +1,9 @@
 export enum TaskType {
-  Developer, DevOps
-}
-export enum TaskStatus {
   Deployment, Implementation, Maintenance
 }
-export enum UserType {
+export enum TaskStatus {
   Done, Todo
+}
+export enum UserType {
+  Developer, DevOps
 }

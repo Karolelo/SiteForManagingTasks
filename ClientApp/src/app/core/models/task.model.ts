@@ -28,3 +28,5 @@ export interface ImplementationTask extends BaseTask {
   content: string;
   status: TaskStatus;
 }
+
+export type AppTask = DeploymentTask | ImplementationTask | MaintenanceTask;
