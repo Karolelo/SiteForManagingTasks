@@ -8,11 +8,13 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\Repo.Frontend\browser\</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="src\app\components\" />
     <Folder Include="src\app\core\guards\" />
     <Folder Include="src\app\core\models\" />
     <Folder Include="src\app\core\services\" />
     <Folder Include="src\app\features\" />
-    <Folder Include="src\app\shared\" />
+    <Folder Include="src\app\features\assignment\components\" />
+    <Folder Include="src\app\features\assignment\pages\" />
+    <Folder Include="src\app\features\user\components\" />
+    <Folder Include="src\app\shared\components\" />
   </ItemGroup>
 </Project>

@@ -29,5 +29,8 @@ export class UserList implements OnInit{
     })
    }
 
+   goToUsersTasks(userId: number): void {
+
+   }
 
 }
