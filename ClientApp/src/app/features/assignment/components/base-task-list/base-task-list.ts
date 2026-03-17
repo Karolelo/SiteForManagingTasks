@@ -11,6 +11,7 @@ import {
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {TaskType} from '../../../../core/models/enums';
 import {DifficultyBadge} from '../../../../shared/components/difficulty-badge/difficulty-badge';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-base-task-list',
@@ -21,7 +22,8 @@ import {DifficultyBadge} from '../../../../shared/components/difficulty-badge/di
     MatAccordion,
     MatExpansionPanelHeader,
     MatProgressSpinner,
-    DifficultyBadge
+    DifficultyBadge,
+    MatIcon
   ],
   templateUrl: './base-task-list.html',
   styleUrl: './base-task-list.css',

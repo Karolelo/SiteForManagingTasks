@@ -1,7 +1,7 @@
-﻿@if (isLoading()) {
+﻿<div class="task-list-container">
+@if (isLoading()) {
   <mat-spinner />
 } @else {
-  <div class="task-list-container">
   @for (task of pagedResults()?.items; track task.id) {
     <mat-accordion>
       <mat-expansion-panel hideToggle>
@@ -42,6 +42,11 @@
 
       </mat-expansion-panel>
     </mat-accordion>
+  } @empty {
+    <div class="empty-state">
+      <mat-icon>assignment_add</mat-icon>
+      <p>This user has not any task, maybe you can add him!</p>
+    </div>
   }
-  </div>
 }
+</div>
