@@ -1,0 +1,15 @@
+/*Kiedy bardzo się staram jak teraz zdarza mi się rozdzielać properties
+w css, nie lubie ich nie pogrupowanych
+ale to moja preferencja
+*/
+.user-list-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100vh;
+  background-color: var(--container-background-color);
+
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

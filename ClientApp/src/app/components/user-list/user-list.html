@@ -1,0 +1,13 @@
+<div class="user-list-container">
+  @for (user of users; track user.id){
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title> {{user.name}} </mat-card-title>
+      <mat-card-subtitle>user id: {{user.id}}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-actions align="end">
+      <button matButton>Check tasks</button>
+    </mat-card-actions>
+  </mat-card>
+  }
+</div>

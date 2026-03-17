@@ -4,14 +4,15 @@ import {BehaviorSubject, Observable} from 'rxjs';
 import {PagedResultModel} from '../models/paged-result.model';
 import {AppTask} from '../models/task.model';
 import {rxResource} from '@angular/core/rxjs-interop';
-import {environment} from '../../../environment/environmnet';
+import {AssignTasksResultModel} from '../models/assign-tasks-result.model';
+import {environment} from '../../../environments/environmnet';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TaskService {
   private http = inject(HttpClient);
-  private readonly apiUrl = `${environment.apiUrl}/task`;
+  private readonly apiUrl = `${environment.apiUrl}/api/task`;
 
   private myTaskPage = signal(0);
   private availableTaskPage = signal(0);
@@ -63,8 +64,8 @@ export class TaskService {
     }
   }
 
-  assignTasksToUser(userId: number, taskIds: number[]): Observable<AssignTasksResult> {
-    return this.http.post<AssignTasksResult>(
+  assignTasksToUser(userId: number, taskIds: number[]): Observable<AssignTasksResultModel> {
+    return this.http.post<AssignTasksResultModel>(
       `${this.apiUrl}/users/${userId}/assign`,
       taskIds
     );
