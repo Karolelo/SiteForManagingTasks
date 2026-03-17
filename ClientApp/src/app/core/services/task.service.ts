@@ -12,7 +12,7 @@ import {environment} from '../../../environments/environmnet';
 })
 export class TaskService {
   private http = inject(HttpClient);
-  private readonly apiUrl = `${environment.apiUrl}/api/task`;
+  private readonly apiUrl = `${environment.apiUrl}/api/Task`;
 
   private myTaskPage = signal(0);
   private availableTaskPage = signal(0);
@@ -23,7 +23,7 @@ export class TaskService {
     stream: ({ params }) => {
       if (params.userId === null) return new Observable();
       return this.http.get<PagedResultModel<AppTask>>(
-        `${this.apiUrl}/users/${params.userId}`,
+        `${this.apiUrl}/user/${params.userId}`,
         { params: { page: params.page } }
       );
     }
@@ -34,7 +34,7 @@ export class TaskService {
     stream: ({ params }) => {
       if (params.userId === null) return new Observable();
       return this.http.get<PagedResultModel<AppTask>>(
-        `${this.apiUrl}/users/${params.userId}/available`,
+        `${this.apiUrl}/user/available/${params.userId}`,
         { params: { page: params.page } }
       );
     }
@@ -66,7 +66,7 @@ export class TaskService {
 
   assignTasksToUser(userId: number, taskIds: number[]): Observable<AssignTasksResultModel> {
     return this.http.post<AssignTasksResultModel>(
-      `${this.apiUrl}/users/${userId}/assign`,
+      `${this.apiUrl}/user/assigned/${userId}`,
       taskIds
     );
   }

@@ -6,7 +6,7 @@
       <mat-card-subtitle>user id: {{user.id}}</mat-card-subtitle>
     </mat-card-header>
     <mat-card-actions align="end">
-      <button matButton>Check tasks</button>
+      <button matButton (click)="goToUsersTasks(user.id)">Check tasks</button>
     </mat-card-actions>
   </mat-card>
   }

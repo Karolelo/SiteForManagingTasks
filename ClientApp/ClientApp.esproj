@@ -15,6 +15,7 @@
     <Folder Include="src\app\features\assignment\components\" />
     <Folder Include="src\app\features\assignment\pages\" />
     <Folder Include="src\app\features\user\components\" />
+    <Folder Include="src\app\features\user\pages\" />
     <Folder Include="src\app\shared\components\" />
   </ItemGroup>
 </Project>

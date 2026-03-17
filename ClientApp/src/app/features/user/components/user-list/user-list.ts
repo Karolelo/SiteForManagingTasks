@@ -1,8 +1,9 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {UserModel} from '../../core/models/user.model';
-import {UserService} from '../../core/services/user.service';
 import {MatCard, MatCardActions, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
+import {UserService} from '../../../../core/services/user.service';
+import {UserModel} from '../../../../core/models/user.model';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-user-list',
@@ -18,7 +19,8 @@ import {MatButton} from '@angular/material/button';
   styleUrl: './user-list.css',
 })
 export class UserList implements OnInit{
-  private userService = inject(UserService)
+  private userService = inject(UserService);
+  private router = inject(Router);
   users: UserModel[] = [];
 
 
@@ -30,7 +32,7 @@ export class UserList implements OnInit{
    }
 
    goToUsersTasks(userId: number): void {
-
+      this.router.navigate(['assignments',userId])
    }
 
 }

@@ -1,6 +1,7 @@
 ﻿@if (isLoading()) {
   <mat-spinner />
 } @else {
+  <div class="task-list-container">
   @for (task of pagedResults()?.items; track task.id) {
     <mat-accordion>
       <mat-expansion-panel hideToggle>
@@ -42,4 +43,5 @@
       </mat-expansion-panel>
     </mat-accordion>
   }
+  </div>
 }
