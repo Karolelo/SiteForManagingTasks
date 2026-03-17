@@ -1,0 +1,45 @@
+﻿@if (isLoading()) {
+  <mat-spinner />
+} @else {
+  @for (task of pagedResults()?.items; track task.id) {
+    <mat-accordion>
+      <mat-expansion-panel hideToggle>
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ task.title }}</mat-panel-title>
+          <mat-panel-description>{{ task.$type }}</mat-panel-description>
+          <app-difficulty-badge [difficulty]="task.difficulty"></app-difficulty-badge>
+        </mat-expansion-panel-header>
+
+        @switch (task.$type) {
+          @case (TaskType.Deployment) {
+            @let t = asDeployment(task);
+            <div class="info-container">
+              <p>{{ t.deadline }}</p>
+              <p class="long-text">{{ t.scope }}</p>
+              <p>Status: {{ t.status }}</p>
+            </div>
+          }
+          @case (TaskType.Implementation) {
+            @let t = asImplementation(task);
+            <div class="info-container">
+              <p class="long-text">{{ t.content }}</p>
+              <p>Status: {{ t.status }}</p>
+            </div>
+          }
+          @case (TaskType.Maintenance) {
+            @let t = asMaintenance(task);
+            <div class="info-container">
+              <p>{{ t.deadline }}</p>
+              <h2>Servers:</h2>
+              <p class="long-text">{{ t.servers }}</p>
+              <h2>Services</h2>
+              <p class="long-text">{{ t.services }}</p>
+              <p>Status: {{ t.status }}</p>
+            </div>
+          }
+        }
+
+      </mat-expansion-panel>
+    </mat-accordion>
+  }
+}

@@ -1,4 +1,4 @@
-import {TaskStatus, TaskType, UserType} from './enums';
+import {TaskStatus, TaskType} from './enums';
 
 interface BaseTask {
   id: number;
@@ -30,3 +30,15 @@ export interface ImplementationTask extends BaseTask {
 }
 
 export type AppTask = DeploymentTask | ImplementationTask | MaintenanceTask;
+
+export function asDeploymentTask(task: AppTask): DeploymentTask {
+  return task as DeploymentTask;
+}
+
+export function asImplementationTask(task: AppTask): ImplementationTask {
+  return task as ImplementationTask;
+}
+
+export function asMaintenanceTask(task: AppTask): MaintenanceTask {
+  return task as MaintenanceTask;
+}

@@ -1,9 +1,11 @@
 export enum TaskType {
-  Deployment, Implementation, Maintenance
+  Deployment = 'deployment',
+  Implementation = 'implementation',
+  Maintenance = 'maintenance'
 }
 export enum TaskStatus {
-  Done, Todo
+  Done = 'Done', Todo = 'Todo'
 }
 export enum UserType {
-  Developer, DevOps
+  Developer = 'Developer', DevOps = 'DevOps'
 }
