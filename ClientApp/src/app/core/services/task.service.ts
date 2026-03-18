@@ -1,4 +1,4 @@
-import {inject, Injectable, signal} from '@angular/core';
+import {inject, Injectable, signal, untracked} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 import {PagedResultModel} from '../models/paged-result.model';
@@ -69,6 +69,11 @@ export class TaskService {
       `${this.apiUrl}/user/assigned/${userId}`,
       taskIds
     );
+  }
+
+  reloadAll(): void {
+    this.userTaskResource.reload();
+    this.userAvailableTaskResource.reload();
   }
 
   setUser(id: number): void {
