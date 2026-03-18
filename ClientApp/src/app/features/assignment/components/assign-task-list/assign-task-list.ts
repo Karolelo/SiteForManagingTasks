@@ -68,4 +68,7 @@ export class AssignTaskList  {
     this.taskService.nextAvailableTaskPage();
   }
 
+  protected assignTasks(): void{
+    this.taskAssigned.emit(this.selectedIds());
+  }
 }
