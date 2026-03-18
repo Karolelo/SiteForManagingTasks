@@ -24,7 +24,7 @@ export class TaskService {
       if (params.userId === null) return new Observable();
       return this.http.get<PagedResultModel<AppTask>>(
         `${this.apiUrl}/user/${params.userId}`,
-        { params: { page: params.page } }
+        { params: { pageNumber: params.page } }
       );
     }
   });
@@ -35,7 +35,7 @@ export class TaskService {
       if (params.userId === null) return new Observable();
       return this.http.get<PagedResultModel<AppTask>>(
         `${this.apiUrl}/user/available/${params.userId}`,
-        { params: { page: params.page } }
+        { params: { pageNumber: params.page } }
       );
     }
   });
