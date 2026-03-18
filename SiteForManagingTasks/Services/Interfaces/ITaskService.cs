@@ -1,6 +1,5 @@
 ﻿using SiteForManagingTasks.DTOs.Api;
 using SiteForManagingTasks.DTOs.Tasks;
-using SiteForManagingTasks.Models.Tasks;
 
 namespace SiteForManagingTasks.Services.Interfaces;
 

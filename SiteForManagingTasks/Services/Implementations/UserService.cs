@@ -1,6 +1,5 @@
 ﻿using SiteForManagingTasks.Data;
 using SiteForManagingTasks.DTOs.Users;
-using SiteForManagingTasks.Models.Users;
 using SiteForManagingTasks.Services.Interfaces;
 
 namespace SiteForManagingTasks.Services.Implementations;

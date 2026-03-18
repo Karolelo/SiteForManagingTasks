@@ -5,7 +5,6 @@ using SiteForManagingTasks.Models.Enums;
 using SiteForManagingTasks.Models.Tasks;
 using SiteForManagingTasks.Services.Interfaces;
 using SiteForManagingTasks.Validator;
-using TaskStatus = System.Threading.Tasks.TaskStatus;
 
 namespace SiteForManagingTasks.Services.Implementations;
 
@@ -85,7 +84,8 @@ public class TaskService(MockDataStore dataStore,IAssignmentValidator validator)
         {
             TaskType.Deployment => MapDeployment((DeploymentTask)task),
             TaskType.Implementation => MapImplementation((ImplementationTask)task),
-            TaskType.Maintenance => MapMaintenance((MaintenanceTask)task)
+            TaskType.Maintenance => MapMaintenance((MaintenanceTask)task),
+            _ => throw new ArgumentException("Such task type is not yet implemented")
         };
     }
 

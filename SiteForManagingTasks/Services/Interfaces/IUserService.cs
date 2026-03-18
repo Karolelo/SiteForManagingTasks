@@ -1,5 +1,4 @@
 ﻿using SiteForManagingTasks.DTOs.Users;
-using SiteForManagingTasks.Models.Users;
 
 namespace SiteForManagingTasks.Services.Interfaces;
 

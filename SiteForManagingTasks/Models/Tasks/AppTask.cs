@@ -24,7 +24,7 @@ public class AppTask
     public TaskType Type { get; set; }
     
     [Required]
-    public bool IsAssigned { get; set; } = false;
+    public bool IsAssigned { get; set; }
     
     public int? AssignedUserId { get; set; }
 }
