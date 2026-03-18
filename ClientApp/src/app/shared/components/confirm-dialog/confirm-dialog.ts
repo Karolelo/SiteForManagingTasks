@@ -1,4 +1,4 @@
-import {Component, inject, input} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {
   MatDialogActions,
   MatDialogClose,
@@ -14,8 +14,7 @@ import {MatButton} from '@angular/material/button';
     MatDialogContent,
     MatDialogTitle,
     MatDialogActions,
-    MatButton,
-    MatDialogClose
+    MatButton
   ],
   templateUrl: './confirm-dialog.html',
   styleUrl: './confirm-dialog.css',

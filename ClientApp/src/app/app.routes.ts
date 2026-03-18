@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import {AssignmentPage} from './features/assignment/pages/assignment-page/assignment-page';
 import {UserPage} from './features/user/pages/user-page/user-page';
-import {UnsavedChangesGuard} from './core/guards/unsaved-changes-guard';
+import {unsavedChangesGuard} from './core/guards/unsaved-changes-guard';
 
 export const routes: Routes = [
   {
@@ -16,6 +16,6 @@ export const routes: Routes = [
   {
     path: 'assignments/:userId',
     component: AssignmentPage,
-    canDeactivate: [UnsavedChangesGuard]
+    canDeactivate: [unsavedChangesGuard]
   }
 ];
