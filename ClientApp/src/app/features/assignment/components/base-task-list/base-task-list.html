@@ -48,5 +48,16 @@
       <p>This user has not any task, maybe you can add him!</p>
     </div>
   }
+  <div class="buttons-container">
+    <button matButton>Assign Tasks</button>
+    <app-list-navigator
+      [hasPreviousPage]="pagedResults()?.hasPreviousPage ?? false"
+      [hasNextPage]="pagedResults()?.hasNextPage ?? false"
+      [pageNumber]="pagedResults()?.page ?? 0"
+      [totalPages]="pagedResults()?.totalPages"
+      (getPreviousPage)="previousPage()"
+      (getNextPage)="nextPage()">
+    </app-list-navigator>
+  </div>
 }
 </div>

@@ -12,6 +12,8 @@ import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {TaskType} from '../../../../core/models/enums';
 import {DifficultyBadge} from '../../../../shared/components/difficulty-badge/difficulty-badge';
 import {MatIcon} from '@angular/material/icon';
+import {ListNavigator} from '../../../../shared/components/list-navigator/list-navigator';
+import {MatButton} from '@angular/material/button';
 
 @Component({
   selector: 'app-base-task-list',
@@ -23,7 +25,9 @@ import {MatIcon} from '@angular/material/icon';
     MatExpansionPanelHeader,
     MatProgressSpinner,
     DifficultyBadge,
-    MatIcon
+    MatIcon,
+    ListNavigator,
+    MatButton
   ],
   templateUrl: './base-task-list.html',
   styleUrl: './base-task-list.css',
@@ -46,4 +50,11 @@ export class BaseTaskList {
   }
 
 
+  protected previousPage() {
+    this.taskService.previousUserTaskPage();
+  }
+
+  protected nextPage() {
+    this.taskService.nextUserTaskPage();
+  }
 }
