@@ -1,4 +1,6 @@
 <div class="split-container">
-  <app-base-task-list [userId]="Number.parseInt(userId())"></app-base-task-list>
-  <app-assign-task-list [userId]="Number.parseInt(userId())"></app-assign-task-list>
+  <app-base-task-list [userId]="userId() ?? 0"></app-base-task-list>
+  <app-assign-task-list [userId]="userId() ?? 0"
+    (taskAssigned)="onTaskAssigned($event)"
+  ></app-assign-task-list>
 </div>
