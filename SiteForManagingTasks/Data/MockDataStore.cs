@@ -24,12 +24,12 @@ public class MockDataStore
     private void SeedUsers()
     {
         _users.AddRange([
-            new AppUser { Id = 1, Name = "Jan Kowalski",   Type = UserType.Developer },
-            new AppUser { Id = 2, Name = "Anna Nowak",     Type = UserType.Developer },
-            new AppUser { Id = 3, Name = "Piotr Wiśniewski", Type = UserType.DevOps },
-            new AppUser { Id = 4, Name = "Marta Zielińska", Type = UserType.DevOps },
-            new AppUser { Id = 5, Name = "Tomasz Wójcik",  Type = UserType.Developer },
-            new AppUser { Id = 6, Name = "Karolina Lis",   Type = UserType.DevOps },
+            new AppUser { Id = 1, Name = "Jan Kowalski",   Type = UserType.Developer, AssignedTaskIds = new List<int>()},
+            new AppUser { Id = 2, Name = "Anna Nowak",     Type = UserType.Developer,  AssignedTaskIds = new List<int>() },
+            new AppUser { Id = 3, Name = "Piotr Wiśniewski", Type = UserType.DevOps,  AssignedTaskIds = new List<int>() },
+            new AppUser { Id = 4, Name = "Marta Zielińska", Type = UserType.DevOps,  AssignedTaskIds = new List<int>() },
+            new AppUser { Id = 5, Name = "Tomasz Wójcik",  Type = UserType.Developer,  AssignedTaskIds = new List<int>() },
+            new AppUser { Id = 6, Name = "Karolina Lis",   Type = UserType.DevOps,  AssignedTaskIds = new List<int>() },
         ]);
     }
 
