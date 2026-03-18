@@ -10,21 +10,21 @@ import {MatIcon} from '@angular/material/icon';
   styleUrl: './list-navigator.css',
 })
 export class ListNavigator {
-  hasNextPage = input.required<boolean>
-  hasPreviousPage = input.required<boolean>
+  hasNextPage = input.required<boolean>();
+  hasPreviousPage = input.required<boolean>();
 
-  pageNumber = input<number>(0)
-  totalPages = input<number>
+  pageNumber = input<number>(0);
+  totalPages = input<number>();
 
-  getNextPage = output<void>
-  getPreviousPage = output<void>
+  getNextPage = output<void>();
+  getPreviousPage = output<void>();
 
 
   emitNextPage(): void {
-    this.getNextPage();
+    this.getNextPage.emit();
   }
 
   emitPreviousPage(): void {
-    this.getPreviousPage();
+    this.getPreviousPage.emit();
   }
 }

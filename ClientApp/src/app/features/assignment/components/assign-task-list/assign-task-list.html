@@ -58,8 +58,8 @@
       [hasNextPage]="pagedResults()?.hasNextPage ?? false"
       [pageNumber]="pagedResults()?.page ?? 0"
       [totalPages]="pagedResults()?.totalCount"
-      (previous)="previousPage()"
-      (next)="nextPage()">
+      (getPreviousPage)="previousPage()"
+      (getNextPage)="nextPage()">
     </app-list-navigator>
   </div>
 </div>

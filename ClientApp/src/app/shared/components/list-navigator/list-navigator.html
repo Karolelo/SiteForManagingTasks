@@ -1,12 +1,12 @@
 <div class="arrow-container">
-  <a (click)="getPreviousPage()"
+  <a (click)="emitPreviousPage()"
     [class.disabled]="!hasPreviousPage()">
     <mat-icon>arrow_back</mat-icon>
   </a>
   @if (totalPages()) {
     <span class="page-info">{{ pageNumber() + 1 }} / {{ totalPages() }}</span>
   }
-  <a (click)="getNextPage()"
+  <a (click)="emitNextPage()"
     [class.disabled]="!hasNextPage()">
     <mat-icon>arrow_forward</mat-icon>
   </a>
