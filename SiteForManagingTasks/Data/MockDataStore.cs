@@ -165,6 +165,26 @@ public class MockDataStore
         },
         new ImplementationTask
         {
+            Id = 17,
+            Title = "Przerwa bo skonczyłem wszystkie taski i jest dobrze",
+            ShortDescription = "Structured logging przy użyciu Serilog.",
+            Difficulty = 3,
+            Type = TaskType.Implementation,
+            Content = "Netfilx and chill z dziewczyną",
+            Status = TaskStatus.Todo
+        },
+        new ImplementationTask
+        {
+            Id = 18,
+            Title = "Przerwa bo skonczyłem wszystkie taski i jest dobrze",
+            ShortDescription = "Structured logging przy użyciu Serilog.",
+            Difficulty = 3,
+            Type = TaskType.Implementation,
+            Content = "Pomoc tacie",
+            Status = TaskStatus.Todo
+        },
+        new ImplementationTask
+        {
             Id = 12,
             Title = "Eksport danych do CSV",
             ShortDescription = "Funkcjonalność eksportu wybranych danych do formatu CSV.",
