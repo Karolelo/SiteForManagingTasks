@@ -19,19 +19,4 @@
 	    <Link>SiteForManagingTasks\ClientApp\tsconfig.json</Link>
 	  </Content>
 	</ItemGroup>
-
-	<Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
-	  <!-- Instalacja npm packages -->
-	  <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
-	  <!-- Budowanie Angulara -->
-	  <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --configuration production" />
-	  <!-- Kopiowanie zbudowanych plików -->
-	  <ItemGroup>
-		<DistFiles Include="$(SpaRoot)dist\**" />
-		<ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
-		  <RelativePath>wwwroot\%(RecursiveDir)%(FileName)%(Extension)</RelativePath>
-		  <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-		</ResolvedFileToPublish>
-	  </ItemGroup>
-	</Target>
 </Project>

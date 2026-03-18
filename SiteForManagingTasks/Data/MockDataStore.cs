@@ -166,7 +166,7 @@ public class MockDataStore
         new ImplementationTask
         {
             Id = 17,
-            Title = "Przerwa bo skonczyłem wszystkie taski i jest dobrze",
+            Title = "Przerwa",
             ShortDescription = "Structured logging przy użyciu Serilog.",
             Difficulty = 3,
             Type = TaskType.Implementation,
@@ -176,7 +176,7 @@ public class MockDataStore
         new ImplementationTask
         {
             Id = 18,
-            Title = "Przerwa bo skonczyłem wszystkie taski i jest dobrze",
+            Title = "Chilling with drink",
             ShortDescription = "Structured logging przy użyciu Serilog.",
             Difficulty = 3,
             Type = TaskType.Implementation,

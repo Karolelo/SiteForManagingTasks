@@ -1,7 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {
   MatDialogActions,
-  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle
