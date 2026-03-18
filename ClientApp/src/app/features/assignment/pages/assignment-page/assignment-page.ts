@@ -1,4 +1,4 @@
-import {Component, DestroyRef, inject, signal} from '@angular/core';
+import {Component, DestroyRef, inject, signal, ViewChild} from '@angular/core';
 import {BaseTaskList} from '../../components/base-task-list/base-task-list';
 import {ActivatedRoute} from '@angular/router';
 import {AssignTaskList} from '../../components/assign-task-list/assign-task-list';
@@ -22,6 +22,10 @@ export class AssignmentPage {
   private taskService = inject(TaskService);
   private destroyRef = inject(DestroyRef);
   readonly dialog = inject(MatDialog);
+
+  //Nie wiedziałem jak to zrobić reaktywnie, nie jak w starym angularze
+  //przez referencje, też tak najwygodniej
+  @ViewChild(AssignTaskList) assignTaskList!: AssignTaskList;
   constructor() {
     this.activatedRoute.params
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -37,15 +41,19 @@ export class AssignmentPage {
 
     this.taskService.assignTasksToUser(userId, $event)
       .subscribe({
-        next: () => this.taskService.reloadAll(),
+        next: () => {
+          this.taskService.reloadAll();
+          this.assignTaskList.clearSelectedIds();
+        },
         error: (error) => this.dialog.open(ErrorWarningDialog, {
           data: {
             errorType: 'Error during assigning tasks',
-            errorMessage: error.error
+            errorMessage: error.error.errors
           }
         })
       });
   }
-
   protected readonly parseInt = parseInt;
 }
+
+
