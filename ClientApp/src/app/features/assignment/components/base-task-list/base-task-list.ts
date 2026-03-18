@@ -1,7 +1,6 @@
-import {Component, computed, effect, inject, input, InputSignal} from '@angular/core';
+import {Component, computed, effect, inject, input} from '@angular/core';
 import {TaskService} from '../../../../core/services/task.service';
 import { asDeploymentTask, asImplementationTask, asMaintenanceTask} from '../../../../core/models/task.model';
-import {PagedResultModel} from '../../../../core/models/paged-result.model';
 import {
   MatAccordion,
   MatExpansionPanel,

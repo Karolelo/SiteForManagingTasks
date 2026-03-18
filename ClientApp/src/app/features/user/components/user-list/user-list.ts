@@ -32,7 +32,7 @@ export class UserList implements OnInit{
    }
 
    goToUsersTasks(userId: number): void {
-      this.router.navigate(['assignments',userId])
+      this.router.navigate(['assignments',userId]).then();
    }
 
 }
