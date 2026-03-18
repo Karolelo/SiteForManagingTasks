@@ -1,5 +1,6 @@
-<h2 mat-dialog-title>{{}}</h2>
-<mat-dialog-content>This dialog showcases the title, close, content and actions elements.</mat-dialog-content>
+<h2 mat-dialog-title>You sure you want to exit?</h2>
+<mat-dialog-content>You have unsaved changes</mat-dialog-content>
 <mat-dialog-actions>
-  <button matButton mat-dialog-close>Close</button>
+  <button matButton (click)="cancel()">Close</button>
+  <button matButton (click)="confirm()">Confirm</button>
 </mat-dialog-actions>
