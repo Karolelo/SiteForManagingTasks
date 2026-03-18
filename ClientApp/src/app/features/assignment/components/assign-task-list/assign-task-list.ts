@@ -71,4 +71,8 @@ export class AssignTaskList  {
   protected assignTasks(): void{
     this.taskAssigned.emit(this.selectedIds());
   }
+
+  clearSelectedIds(): void {
+    this.selectedIds.set([]);
+  }
 }
