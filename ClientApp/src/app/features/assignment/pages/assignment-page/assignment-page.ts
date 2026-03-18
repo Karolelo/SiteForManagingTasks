@@ -1,11 +1,13 @@
 import {Component, inject, signal} from '@angular/core';
 import {BaseTaskList} from '../../components/base-task-list/base-task-list';
 import {ActivatedRoute} from '@angular/router';
+import {AssignTaskList} from '../../components/assign-task-list/assign-task-list';
 
 @Component({
   selector: 'app-assignment-page',
   imports: [
-    BaseTaskList
+    BaseTaskList,
+    AssignTaskList
   ],
   templateUrl: './assignment-page.html',
   styleUrl: './assignment-page.css',

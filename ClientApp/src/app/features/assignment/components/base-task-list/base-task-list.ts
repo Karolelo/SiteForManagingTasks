@@ -30,13 +30,12 @@ import {MatIcon} from '@angular/material/icon';
 })
 export class BaseTaskList {
   readonly userId = input.required<number>();
-  private taskService = inject(TaskService);
+  protected taskService = inject(TaskService);
 
   readonly pagedResults = computed(() => this.taskService.userTaskResource.value());
   readonly isLoading = computed(() => this.taskService.userTaskResource.isLoading());
 
   protected readonly TaskType = TaskType;
-
   readonly asDeployment = asDeploymentTask;
   readonly asImplementation = asImplementationTask;
   readonly asMaintenance = asMaintenanceTask;

@@ -3,5 +3,5 @@ using TaskStatus = Models.Enums.TaskStatus;
 public class ImplementationTaskDto : TaskDto
 {
     public string Content { get; set; }
-    public TaskStatus Status { get; set; } 
+    public string Status { get; set; } 
 }

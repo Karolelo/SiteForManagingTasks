@@ -14,6 +14,11 @@
 	<ItemGroup>
 	  <SpaRoot Include="..\ClientApp\" />
 	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="..\ClientApp\tsconfig.json">
+	    <Link>SiteForManagingTasks\ClientApp\tsconfig.json</Link>
+	  </Content>
+	</ItemGroup>
 
 	<Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
 	  <!-- Instalacja npm packages -->

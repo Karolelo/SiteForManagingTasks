@@ -1,0 +1,11 @@
+.arrow-container {
+  display: flex;
+  flex-direction: row;
+}
+.page-info {
+  text-align: center;
+}
+
+a {
+  scale: 1.2;
+}

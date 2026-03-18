@@ -5,6 +5,7 @@ using SiteForManagingTasks.Models.Enums;
 using SiteForManagingTasks.Models.Tasks;
 using SiteForManagingTasks.Services.Interfaces;
 using SiteForManagingTasks.Validator;
+using TaskStatus = System.Threading.Tasks.TaskStatus;
 
 namespace SiteForManagingTasks.Services.Implementations;
 
@@ -99,7 +100,7 @@ public class TaskService(MockDataStore dataStore,IAssignmentValidator validator)
             IsAssigned = task.IsAssigned,
             Deadline   = DateOnly.FromDateTime(task.Deadline),
             Scope      = task.Scope,
-            Status     = task.Status
+            Status     = task.Status.ToString()
         };
     }
 
@@ -113,7 +114,7 @@ public class TaskService(MockDataStore dataStore,IAssignmentValidator validator)
             Type       = task.Type,
             IsAssigned = task.IsAssigned,
             Content    = task.Content,
-            Status     = task.Status
+            Status     = task.Status.ToString()
         };
     }
 
@@ -129,7 +130,7 @@ public class TaskService(MockDataStore dataStore,IAssignmentValidator validator)
             Deadline   = DateOnly.FromDateTime(task.Deadline),
             Services   = task.Services,
             Servers    = task.Servers,
-            Status     = task.Status
+            Status     = task.Status.ToString()
         };
     }
     

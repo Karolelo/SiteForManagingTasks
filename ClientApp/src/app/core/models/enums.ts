@@ -4,7 +4,7 @@ export enum TaskType {
   Maintenance = 'maintenance'
 }
 export enum TaskStatus {
-  Done = 'Done', Todo = 'Todo'
+  Done = 'Done', ToDo = 'Todo'
 }
 export enum UserType {
   Developer = 'Developer', DevOps = 'DevOps'
